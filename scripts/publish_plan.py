@@ -23,7 +23,7 @@ MAX_CLOCK_SKEW = timedelta(hours=24)
 ALLOWED_TARGET_DATES = {"2027-06-06", "2027-07-11"}
 FIXED_TARGET = {
     "ftp_watts": 340,
-    "date": "2027-06-06",
+    "date": "2027-07-11",
     "discipline": "road_cycling",
     "race_distance_km": [15, 100],
 }

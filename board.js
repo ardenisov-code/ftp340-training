@@ -37,7 +37,7 @@
   const state = { manifest:null, weeks:[], currentWeek:1, today:iso(moscowToday()) };
   const getWorkingFtp = () => {
     const value = Number(state.manifest?.current_ftp?.reported_watts ?? state.manifest?.current_ftp?.confirmed_watts);
-    return Number.isInteger(value) && value >= 100 && value <= 600 ? value : 280;
+    return Number.isInteger(value) && value >= 100 && value <= 600 ? value : 295;
   };
 
   const blockName = raw => {
@@ -432,7 +432,7 @@
   function renderCalculator() {
     const input = document.getElementById('ftp-input');
     const body = document.getElementById('zone-body');
-    const source = Number(state.manifest?.current_ftp?.reported_watts) || 290;
+    const source = Number(state.manifest?.current_ftp?.reported_watts) || 295;
     const stored = Number(localStorage.getItem('ftp340_public_calc') || 0);
     const initial = Number.isInteger(stored) && stored >= 100 && stored <= 600 ? stored : source;
     input.value = initial;
