@@ -33,6 +33,12 @@ jobs:
         env:
           TRICOACH_DISPATCH_HMAC_SECRET: ${{ secrets.TRICOACH_DISPATCH_HMAC_SECRET }}
         run: python scripts/publish_plan.py authorize --event-file "$GITHUB_EVENT_PATH"
+      - name: Report authentication failure
+        if: always() && steps.auth.outcome != 'success'
+        env:
+          LINK_SIGNING_SECRET: ${{ secrets.LINK_SIGNING_SECRET }}
+          TRICOACH_CALLBACK_URL: ${{ secrets.TRICOACH_CALLBACK_URL }}
+        run: python scripts/send_publish_result.py --status failed --error-code dispatch_auth_failed
       - name: Stage approved plan
         id: prepare
         env:
